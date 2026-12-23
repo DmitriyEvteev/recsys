@@ -1,4 +1,4 @@
-"""Чтение архива и два независимых входа в эксперимент — train и test."""
+"""Чтение архива и раздельная загрузка train и test."""
 import csv
 import gzip
 import json
@@ -39,7 +39,7 @@ def rows(file):
 
 
 def ratings(field):
-    # В словарях ключи — строковые записи целых ID, значения — числа.
+    # Ключи словаря содержат целые ID в виде строк, значения хранятся как числа.
     result = json.loads(field.replace("'", '"'))
     if not set(result.values()) <= {0, 1}:
         raise ValueError('Неожиданный формат оценки')

@@ -21,7 +21,7 @@ def links(edges, col, threshold, cfg):
 
 
 def top_items(scores, k):
-    """Положительные веса, равенства разрешаем по индексу статьи, -1 — пусто."""
+    """При равных положительных весах выбираем по индексу статьи. Пропуски обозначаем -1."""
     ids = np.argsort(-scores, axis=1, kind='stable')[:, :k].astype('i')
     ids[np.take_along_axis(scores, ids, axis=1) <= 0] = -1
     return ids
@@ -114,7 +114,7 @@ def compare(predictions, truth, k=10):
 
 
 def delta_ci(old, new, seed, draws=1000):
-    """Парный bootstrap, единица повторной выборки — пользователь."""
+    """Парный bootstrap по пользователям."""
     assert new.index.equals(old.index)
     rng = np.random.default_rng(seed)
     diff = (new - old).to_numpy()
